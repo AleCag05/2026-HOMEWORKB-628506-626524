@@ -1,5 +1,9 @@
 package it.uniroma3.diadia.ambienti;
 
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+
 import it.uniroma3.diadia.attrezzi.Attrezzo;
 
 public class StanzaBloccata extends Stanza{
@@ -17,13 +21,9 @@ public class StanzaBloccata extends Stanza{
 		if(this.direzioneBloccata==direzione && !this.hasAttrezzo(this.oggettoSblocca)) { //se la direzione è quella bloccata e non ho l'oggetto
 			return null;
 		}else {
-			Stanza stanza = null;
-			Stanza [] arrayStanze= this.getstanzeAdiacenti();
-			String[] dir= this.getDirezioni();
-			for(int i=0; i<this.getnumeroStanzeAdiacenti(); i++)
-	        	if (dir[i].equals(direzione))
-	        		stanza = arrayStanze[i];
-	        return stanza;
+			
+			Map<String,Stanza> stanze= this.getstanzeAdiacenti();
+			return stanze.get(direzione);
 		}
 	}
 	
@@ -35,13 +35,15 @@ public class StanzaBloccata extends Stanza{
 			StringBuilder risultato = new StringBuilder();
 	    	risultato.append(this.getNome()); 
 	    	risultato.append("\nUscite: ");
-	    	String[] dir= this.getDirezioni(); //contiene le direzioni
-	    	Attrezzo [] attrezzi = this.getAttrezzi();
+	    	
+	    	Set<String> dir= this.getDirezioni(); //contiene le direzioni
+	    	List<Attrezzo> attrezziBloc=this.getAttrezziList();
+	    	
 	    	for (String direzione : dir)
 	    		if (direzione!=null && direzione!=this.direzioneBloccata)
 	    			risultato.append(" " + direzione);
 	    	risultato.append("\nAttrezzi nella stanza: ");
-	    	for (Attrezzo attrezzo : attrezzi) {
+	    	for (Attrezzo attrezzo : attrezziBloc) {
 	    	if (attrezzo!=null)
 	    			risultato.append(attrezzo.toString()+" ");
 	    	}

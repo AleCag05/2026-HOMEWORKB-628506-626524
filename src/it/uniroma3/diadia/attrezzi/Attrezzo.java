@@ -49,5 +49,18 @@ public class Attrezzo {
 	public String toString() {
 		return this.getNome()+" ("+this.getPeso()+"kg)";
 	}
+	
+	@Override
+	public boolean equals(Object o) {
+		if (this == o) return true;
+		if (o == null || this.getClass() != o.getClass()) return false;
+		Attrezzo that = (Attrezzo) o;
+		// Due attrezzi sono uguali se hanno lo stesso nome
+		return this.getNome().equals(that.getNome()); 
+	}
 
+	@Override
+	public int hashCode() {
+		return this.getNome().hashCode();
+	}
 }

@@ -1,0 +1,6 @@
+Stanze: Atrio normale, Biblioteca normale, Cantina buia lanterna
+Inizio: Atrio
+Vincente: Biblioteca
+Attrezzi: lanterna 3 Atrio, libro 2 Biblioteca
+Uscite: Atrio nord Biblioteca, Biblioteca sud Atrio, Atrio sud Cantina, Cantina nord Atrio
+Personaggi: mago Merlino bacchetta 2 Atrio

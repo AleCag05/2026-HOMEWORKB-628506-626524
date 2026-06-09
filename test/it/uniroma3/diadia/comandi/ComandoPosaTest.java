@@ -6,6 +6,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import it.uniroma3.diadia.Partita;
+import it.uniroma3.diadia.ambienti.Labirinto;
 import it.uniroma3.diadia.attrezzi.Attrezzo;
 
 class ComandoPosaTest {
@@ -15,8 +16,9 @@ class ComandoPosaTest {
 	
 	@BeforeEach
 	public void setUp() {
+		Labirinto.LabirintoBuilder l= Labirinto.newBuilder(); 
 		this.comando = new ComandoPosa();
-		this.partita= new Partita();
+		this.partita= new Partita(l.addStanzaIniziale("salotto").getLabirinto());
 		this.attrezzo= new Attrezzo("tasto",5);
 	}
 	

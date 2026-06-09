@@ -49,6 +49,19 @@ class TestStanza {
 	}
 	
 	@Test
+	public void testimpostaUltimaStanzaAdiacente() {
+		Stanza s1= new Stanza("s1");
+		Stanza s2= new Stanza("s2");
+		Stanza s3= new Stanza("s3");
+		Stanza cucina=new Stanza("Cucina");
+		this.stanza.impostaStanzaAdiacente("nord",s1);
+		this.stanza.impostaStanzaAdiacente("sud", s2);
+		this.stanza.impostaStanzaAdiacente("est", s3);
+		this.stanza.impostaStanzaAdiacente("ovest", cucina);
+		assertNotNull(this.stanza.getStanzaAdiacente("ovest"), "Deve restituire Null pochè la stanza ha già tutte le direzioni piene");
+	}
+	
+	@Test
 	public void hasAttrezzoTest() {
 		Attrezzo attrezzo=new Attrezzo("appoggio",1);
 		this.stanza.addAttrezzo(attrezzo);

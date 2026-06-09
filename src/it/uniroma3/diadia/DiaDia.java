@@ -1,10 +1,11 @@
 package it.uniroma3.diadia;
 
-import it.uniroma3.diadia.ambienti.Stanza;
-import it.uniroma3.diadia.attrezzi.Attrezzo;
+import java.util.Scanner;
+
+import it.uniroma3.diadia.ambienti.CaricatoreLabirinto;
+import it.uniroma3.diadia.ambienti.Labirinto;
 import it.uniroma3.diadia.comandi.Comando;
-import it.uniroma3.diadia.comandi.ComandoFine;
-import it.uniroma3.diadia.comandi.FabbricaDiComandiFisarmonica;
+import it.uniroma3.diadia.comandi.FabbricaComandiIntrospettiva;
 
 /**
  * Classe principale di diadia, un semplice gioco di ruolo ambientato al dia.
@@ -31,16 +32,18 @@ public class DiaDia {
 	
 	private Partita partita;
 	private IO console; 
+	private Labirinto labirinto;
     
-    public DiaDia(IO io) {
-        this.partita = new Partita();
+    public DiaDia(Labirinto l, IO io) {
+        this.partita = new Partita(l);
         this.console = io;
+        this.labirinto=l;
     }
 
 	public void gioca() {
 		String istruzione; 
 		Comando comando;
-		FabbricaDiComandiFisarmonica comandoFornito= new FabbricaDiComandiFisarmonica();
+		FabbricaComandiIntrospettiva comandoFornito= new FabbricaComandiIntrospettiva();
 		this.console.mostraMessaggio(MESSAGGIO_BENVENUTO);
 		do {		
 			istruzione = this.console.leggiRiga();
@@ -50,14 +53,28 @@ public class DiaDia {
 		
 		if (this.partita.vinta()) {
 	        this.console.mostraMessaggio("Hai vinto");
-	    } //se vinci fai sapeere al utente che ha vinto
+	    } //se vinci fai sapere al utente che ha vinto
 		
 		this.console.mostraMessaggio("Grazie di aver giocato!");
 	}   
 
 	public static void main(String[] argc) {
-		IO io = new IOConsole();
-		DiaDia gioco = new DiaDia(io);
-		gioco.gioca();
+		
+		try (Scanner scannerDiLinee = new Scanner(System.in)){
+			IO io = new IOConsole(scannerDiLinee);
+			CaricatoreLabirinto caricatore = new CaricatoreLabirinto("labirinto1.txt");
+			
+			caricatore.carica();
+			
+			Labirinto labirinto = caricatore.getLabirinto();
+			
+			DiaDia gioco = new DiaDia(labirinto, io);
+			gioco.gioca();
+			
+		} catch (Exception e) {
+			// Se il file non viene trovato o è scritto male, stampiamo l'errore senza far crashare tutto
+			System.err.println("Errore durante l'avvio del gioco. (IO o file non trovato)");
+			e.printStackTrace();
+		}
 	}
 }

@@ -19,8 +19,8 @@ class FabbricaDiComandiFisarmonicaTest {
 	@Test
 	public void TestcomandoVuoto() {
 		this.nomeComando="";
-		comandoVerifica= costruttore.costruisciComando(nomeComando);
-		assertEquals(this.comandoVerifica.getNome(), "Comando Non Valido");
+		comandoVerifica= costruttore.costruisciComando(nomeComando, null);
+		assertEquals(this.comandoVerifica.getNome(), "ComandoNonValido");
 	}
 	
 	
@@ -29,15 +29,15 @@ class FabbricaDiComandiFisarmonicaTest {
 	@Test
 	public void TestcomandoVai_senzaDirezione() {
 		this.nomeComando="vai";
-		comandoVerifica= costruttore.costruisciComando(nomeComando);
-		assertEquals(this.comandoVerifica.getNome(), "Comando Vai");
+		comandoVerifica= costruttore.costruisciComando(nomeComando, null);
+		assertEquals(this.comandoVerifica.getNome(), "ComandoVai");
 		assertNull(this.comandoVerifica.getParametro());
 	}
 	@Test
 	public void TestcomandoVai_conDirezione() {
 		this.nomeComando="vai nord";
-		comandoVerifica= costruttore.costruisciComando(nomeComando);
-		assertEquals(this.comandoVerifica.getNome(), "Comando Vai");
+		comandoVerifica= costruttore.costruisciComando(nomeComando, null);
+		assertEquals(this.comandoVerifica.getNome(), "ComandoVai");
 		assertEquals(this.comandoVerifica.getParametro(),"nord");
 	}
 	
@@ -48,15 +48,15 @@ class FabbricaDiComandiFisarmonicaTest {
 	@Test
 	public void TestcomandoPrendi_senzaParametro() {
 		this.nomeComando="prendi";
-		comandoVerifica= costruttore.costruisciComando(nomeComando);
-		assertEquals(this.comandoVerifica.getNome(), "Comando Prendi");
+		comandoVerifica= costruttore.costruisciComando(nomeComando, null);
+		assertEquals(this.comandoVerifica.getNome(), "ComandoPrendi");
 		assertNull(this.comandoVerifica.getParametro());
 	}
 	@Test
 	public void TestcomandoPrendi_conParametro() {
 		this.nomeComando="prendi martello";
-		comandoVerifica= costruttore.costruisciComando(nomeComando);
-		assertEquals(this.comandoVerifica.getNome(), "Comando Prendi");
+		comandoVerifica= costruttore.costruisciComando(nomeComando, null);
+		assertEquals(this.comandoVerifica.getNome(), "ComandoPrendi");
 		assertEquals(this.comandoVerifica.getParametro(),"martello");
 	}
 	
@@ -66,15 +66,15 @@ class FabbricaDiComandiFisarmonicaTest {
 	@Test
 	public void TestcomandoPosa_senzaParametro() {
 		this.nomeComando="posa";
-		comandoVerifica= costruttore.costruisciComando(nomeComando);
-		assertEquals(this.comandoVerifica.getNome(), "Comando Posa");
+		comandoVerifica= costruttore.costruisciComando(nomeComando, null);
+		assertEquals(this.comandoVerifica.getNome(), "ComandoPosa");
 		assertNull(this.comandoVerifica.getParametro());
 	}
 	@Test
 	public void TestcomandoPosa_conParametro() {
 		this.nomeComando="posa martello";
-		comandoVerifica= costruttore.costruisciComando(nomeComando);
-		assertEquals(this.comandoVerifica.getNome(), "Comando Posa");
+		comandoVerifica= costruttore.costruisciComando(nomeComando, null);
+		assertEquals(this.comandoVerifica.getNome(), "ComandoPosa");
 		assertEquals(this.comandoVerifica.getParametro(),"martello");
 	}
 	
@@ -83,8 +83,8 @@ class FabbricaDiComandiFisarmonicaTest {
 	@Test
 	public void TestcomandoAiuto() {
 		this.nomeComando="aiuto";
-		comandoVerifica= costruttore.costruisciComando(nomeComando);
-		assertEquals(this.comandoVerifica.getNome(), "Comando Aiuto");
+		comandoVerifica= costruttore.costruisciComando(nomeComando, null);
+		assertEquals(this.comandoVerifica.getNome(), "ComandoAiuto");
 	}
 	
 	
@@ -92,8 +92,8 @@ class FabbricaDiComandiFisarmonicaTest {
 	@Test
 	public void TestcomandoFine() {
 		this.nomeComando="fine";
-		comandoVerifica= costruttore.costruisciComando(nomeComando);
-		assertEquals(this.comandoVerifica.getNome(), "Comando Fine");
+		comandoVerifica= costruttore.costruisciComando(nomeComando, null);
+		assertEquals(this.comandoVerifica.getNome(), "ComandoFine");
 	}
 	
 	
@@ -101,8 +101,8 @@ class FabbricaDiComandiFisarmonicaTest {
 	@Test
 	public void TestcomandoGuarda() {
 		this.nomeComando="guarda";
-		comandoVerifica= costruttore.costruisciComando(nomeComando);
-		assertEquals(this.comandoVerifica.getNome(), "Comando Guarda");
+		comandoVerifica= costruttore.costruisciComando(nomeComando, null);
+		assertEquals(this.comandoVerifica.getNome(), "ComandoGuarda");
 	}
 	
 	
@@ -110,15 +110,15 @@ class FabbricaDiComandiFisarmonicaTest {
 	@Test
 	public void TestcomandoInesistente() {
 		this.nomeComando="";
-		comandoVerifica= costruttore.costruisciComando(nomeComando);
-		assertEquals(this.comandoVerifica.getNome(), "Comando Non Valido");
+		comandoVerifica= costruttore.costruisciComando(nomeComando, null);
+		assertEquals(this.comandoVerifica.getNome(), "ComandoNonValido");
 	}
 	
 	
 	@Test
 	public void TestcomandoMAIUSCOLO() {
 		this.nomeComando="GUARDA";
-		comandoVerifica= costruttore.costruisciComando(nomeComando);
-		assertEquals(this.comandoVerifica.getNome(), "Comando Guarda");
+		comandoVerifica= costruttore.costruisciComando(nomeComando, null);
+		assertEquals(this.comandoVerifica.getNome(), "ComandoGuarda");
 	}
 }

@@ -9,11 +9,13 @@ import it.uniroma3.diadia.giocatore.Giocatore;
 import org.junit.jupiter.api.BeforeEach;
 
 class PartitaTest {
-	
+	Labirinto l;
 	private Partita partita;
 	@BeforeEach
 	public void setUp() {
-		this.partita= new Partita();
+		l= Labirinto.newBuilder().addStanzaIniziale("inizio").addStanzaVincente("fine").addAdiacenza("inizio", "fine", "nord").getLabirinto();
+		this.partita= new Partita(l);
+		
 	}
 	
 	@Test
@@ -21,7 +23,7 @@ class PartitaTest {
 		assertFalse(this.partita.vinta(), "non può essere vinta dal principio");
 	}
 	
-	
+	 
 	@Test
 	public void vintaTest_stanzaFinta() {
 		this.partita.setStanzaCorrente(new Stanza("Inesistente"));
@@ -30,8 +32,7 @@ class PartitaTest {
 	
 	@Test
 	public void vintaTest_finePartita() {
-		Labirinto lab= partita.getLabirinto();
-		Stanza vincente= lab.getStanzaVincente();
+		Stanza vincente= l.getStanzaVincente();
 		this.partita.setStanzaCorrente(vincente);
 		assertTrue(this.partita.vinta(), "se trovo la stanza vincente la partita è vinta");
 	}
@@ -49,8 +50,7 @@ class PartitaTest {
 	
 	@Test
 	public void isFinitaTest_trovataStanzaVincente() {
-		Labirinto lab= partita.getLabirinto();
-		Stanza vincente= lab.getStanzaVincente();
+		Stanza vincente= l.getStanzaVincente();
 		this.partita.setStanzaCorrente(vincente);
 		assertTrue(this.partita.isFinita(), "se ho trovato la stanza vincente la partita finisce");
 	}

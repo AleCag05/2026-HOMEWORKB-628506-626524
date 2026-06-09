@@ -18,8 +18,8 @@ public class Partita {
 	private Giocatore giocatore;
 	private boolean finita;
 	
-	public Partita(){
-		this.labirinto=new Labirinto();
+	public Partita(Labirinto l){
+		this.labirinto=l;
 		this.giocatore=new Giocatore();
 		this.stanzaCorrente=labirinto.StanzaInizioPartita();
 		this.finita = false;
@@ -41,12 +41,15 @@ public class Partita {
 		return this.stanzaCorrente;
 	}
 	
+	public void setLabirinto(Labirinto l) {
+		this.labirinto=l;
+	}
 	/**
 	 * Restituisce vero se e solo se la partita e' stata vinta
 	 * @return vero se partita vinta
 	 */
 	public boolean vinta() {
-		return this.getStanzaCorrente()== this.labirinto.getStanzaVincente();
+	    return this.stanzaCorrente.equals(this.labirinto.getStanzaVincente());
 	}
 
 	/**

@@ -1,29 +1,36 @@
 package it.uniroma3.diadia.giocatore;
+import java.util.List;
+import java.util.Comparator;
+import java.util.LinkedList;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Map;
+import java.util.Set;
+import java.util.SortedSet;
+import java.util.TreeSet;
+
+import it.uniroma3.diadia.Configurazione;
 import it.uniroma3.diadia.attrezzi.Attrezzo;
 
 public class Borsa {
-	public final static int DEFAULT_PESO_MAX_BORSA = 10;
-	private Attrezzo[] attrezzi;
-	private int numeroAttrezzi;
+	private int defaultPesoMax = Configurazione.getPesoMaxBorsa();
+	private Map<String, Attrezzo> attrezzi;
 	private int pesoMax;
 	
 	public Borsa() {
-		this(DEFAULT_PESO_MAX_BORSA);
+		this.pesoMax=defaultPesoMax;
+		this.attrezzi = new HashMap<>();
 	}
 	
 	public Borsa(int pesoMax) {
 		this.pesoMax = pesoMax;
-		this.attrezzi = new Attrezzo[10]; // speriamo bastino...
-		this.numeroAttrezzi = 0;
+		this.attrezzi = new HashMap<>();
 	}
 	
 	public boolean addAttrezzo(Attrezzo attrezzo) {
 		if (attrezzo==null || this.getPeso() + attrezzo.getPeso() > this.getPesoMax())
 			return false;
-		if (this.numeroAttrezzi==10)
-			return false;
-		this.attrezzi[this.numeroAttrezzi] = attrezzo;
-		this.numeroAttrezzi++;
+		this.attrezzi.put(attrezzo.getNome(), attrezzo);
 		return true;
 	}
 	
@@ -32,27 +39,26 @@ public class Borsa {
 	}
 	
 	public Attrezzo getAttrezzo(String nomeAttrezzo) {
-		Attrezzo a = null;
-		for (int i= 0; i<this.numeroAttrezzi; i++)
-			if (this.attrezzi[i].getNome().equals(nomeAttrezzo))
-				a = attrezzi[i];
-		return a;
+		return this.attrezzi.get(nomeAttrezzo);
 	}
 	
-	public Attrezzo[] getAttrezzi() {
+	public Map<String,Attrezzo> getAttrezzi() {
         return this.attrezzi;
     }
 
 	
 	public int getPeso() {
 		int peso = 0;
-		for (int i= 0; i<this.numeroAttrezzi; i++)
-			peso += this.attrezzi[i].getPeso();
+
+		for(Attrezzo a: this.attrezzi.values()) {
+			peso+=a.getPeso();
+		}
+
 		return peso;
 	}
 	
 	public boolean isEmpty() {
-		return this.numeroAttrezzi == 0;
+		return this.attrezzi.isEmpty();
 	}
 	
 	public boolean hasAttrezzo(String nomeAttrezzo) {
@@ -60,34 +66,76 @@ public class Borsa {
 	}
 	
 	public Attrezzo removeAttrezzo(String nomeAttrezzo) {
-		 Attrezzo a = null;
-
-		    for (int i = 0; i < this.numeroAttrezzi; i++) {
-		        if (this.attrezzi[i].getNome().equals(nomeAttrezzo)) {
-		            a = this.attrezzi[i];
-
-		            for (int j = i; j < this.numeroAttrezzi - 1; j++) {
-		                this.attrezzi[j] = this.attrezzi[j + 1];
-		            }
-
-		            this.attrezzi[this.numeroAttrezzi - 1] = null;
-		            this.numeroAttrezzi--;
-		            return a;
-		        }
-		    }
-
-		    return a;
+		 return this.attrezzi.remove(nomeAttrezzo);
 	}
 	
 	public String toString() {
 		StringBuilder s = new StringBuilder();
 		if (!this.isEmpty()) {
 			s.append("Contenuto borsa ("+this.getPeso()+"kg/"+this.getPesoMax()+"kg): ");
-			for (int i= 0; i<this.numeroAttrezzi; i++)
-				s.append(attrezzi[i].toString()+" ");
+			for (Attrezzo a: this.attrezzi.values())
+				s.append(a.toString()+" ");
 		}
 		else
 			s.append("Borsa vuota");
 		return s.toString();
+	}
+	
+	public List<Attrezzo> getContenutoOrdinatoPeso(){
+		List<Attrezzo> listaOrdinata= new LinkedList<>(this.attrezzi.values());
+		listaOrdinata.sort(new Comparator<Attrezzo>(){
+			@Override
+			public int compare(Attrezzo a1, Attrezzo a2) {
+				return a1.getPeso()-a2.getPeso();
+			}
+		});
+		return listaOrdinata;
+	}
+
+	
+	public SortedSet<Attrezzo> getContenutoOrdinatoPerNome() {
+	    SortedSet<Attrezzo> listaOrdinata = new TreeSet<>(new Comparator<Attrezzo>() {
+	        @Override
+	        public int compare(Attrezzo a1, Attrezzo a2) {
+	            return a1.getNome().compareTo(a2.getNome());
+	        }
+	    });
+	    
+	    // Aggiungi tutti gli attrezzi che hai nella mappa attuale dentro al TreeSet
+	    listaOrdinata.addAll(this.attrezzi.values());
+	    
+	    return listaOrdinata;
+	}
+	
+	public Map<Integer,Set<Attrezzo>> getContenutoRaggruppatoPerPeso(){
+		Map<Integer,Set<Attrezzo>> nuovaMappa= new HashMap<>();
+		
+		for(Attrezzo a: this.attrezzi.values()) {
+			if(!nuovaMappa.containsKey(a.getPeso())) {
+				Set<Attrezzo> lista= new HashSet<>();
+				nuovaMappa.put(a.getPeso(), lista);
+			}
+			nuovaMappa.get(a.getPeso()).add(a);
+		}
+		return nuovaMappa;
+	}
+	
+	public SortedSet<Attrezzo> getSortedSetOrdinatoPerPeso() {
+	    SortedSet<Attrezzo> ordinato = new TreeSet<>(new Comparator<Attrezzo>() {
+	        @Override
+	        public int compare(Attrezzo a1, Attrezzo a2) {
+	            int differenzaPeso = a1.getPeso() - a2.getPeso();
+	            // 2. Se il peso è diverso, ordiniamo in base a quello
+	            if (differenzaPeso != 0) {
+	                return differenzaPeso;
+	            }
+	            // 3. Se il peso è IDENTICO, ordiniamo per nome
+	            return a1.getNome().compareTo(a2.getNome());
+	        }
+	    });
+
+	    ordinato.addAll(this.attrezzi.values());
+	    
+	    return ordinato;
 	}
 }

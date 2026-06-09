@@ -2,6 +2,8 @@ package it.uniroma3.diadia.ambienti;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+import java.util.Map;
+
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -66,18 +68,17 @@ private StanzaMagica stanza;
 	}
 	
 	@Test
-	public void TestProvaMgia() {
+	public void TestProvaMagia() {
 		for(int i=0; i<3; i++) {
 			Attrezzo appoggio= new Attrezzo("oggetto"+i, i);
 			this.stanza.addAttrezzo(appoggio);
 		}
 		Attrezzo magico=new Attrezzo("abc",3);
-		Attrezzo []attrezzi=this.stanza.getAttrezzi();
+		Map<String, Attrezzo> attrezzi=this.stanza.getAttrezzi();
 		this.stanza.addAttrezzo(magico);
 		
-		magico=attrezzi[3];
-		assertNotNull(magico);
+		assertNotNull(attrezzi.get("cba"));
+		magico=attrezzi.get("cba");
 		assertEquals(magico.getPeso(), 6);
-		assertEquals(magico.getNome(), "cba");
 	}
 }

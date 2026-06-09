@@ -39,4 +39,8 @@ public class StanzaMagica extends Stanza{
         return attrezzo;
     }
 	
+	public boolean isMagica() {
+	    return true; // Essendo la classe StanzaMagica, è per forza magica
+	}
+	
 }

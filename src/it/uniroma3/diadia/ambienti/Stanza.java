@@ -1,5 +1,13 @@
 package it.uniroma3.diadia.ambienti;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+
 import it.uniroma3.diadia.attrezzi.Attrezzo;
+import it.uniroma3.diadia.personaggi.AbstractPersonaggio;
 
 /**
  * Classe Stanza - una stanza in un gioco di ruolo.
@@ -13,19 +21,12 @@ import it.uniroma3.diadia.attrezzi.Attrezzo;
 */
 
 public class Stanza {
-	
 	static final private int NUMERO_MASSIMO_DIREZIONI = 4;
-	static final private int NUMERO_MASSIMO_ATTREZZI = 10;
-	
 	private String nome;
-	
-    private Attrezzo[] attrezzi;
-    private int numeroAttrezzi;
-    
-    private Stanza[] stanzeAdiacenti;
-    private int numeroStanzeAdiacenti;
-    
-	private String[] direzioni;
+    private Map<String,Attrezzo> attrezzi;    
+    private Map<String, Stanza> stanzeAdiacenti;
+    int nDirezioni;
+    private AbstractPersonaggio personaggio;
     
     /**
      * Crea una stanza. Non ci sono stanze adiacenti, non ci sono attrezzi.
@@ -33,11 +34,9 @@ public class Stanza {
      */
     public Stanza(String nome) {
         this.nome = nome;
-        this.numeroStanzeAdiacenti = 0;
-        this.numeroAttrezzi = 0;
-        this.direzioni = new String[NUMERO_MASSIMO_DIREZIONI];
-        this.stanzeAdiacenti = new Stanza[NUMERO_MASSIMO_DIREZIONI];
-        this.attrezzi = new Attrezzo[NUMERO_MASSIMO_ATTREZZI];
+        this.stanzeAdiacenti = new HashMap<>();
+        this.attrezzi = new HashMap<>();
+        this.nDirezioni=0;
     }
 
     /**
@@ -47,18 +46,10 @@ public class Stanza {
      * @param stanza stanza adiacente nella direzione indicata dal primo parametro.
      */
     public void impostaStanzaAdiacente(String direzione, Stanza stanza) {
-        boolean aggiornato = false;
-    	for(int i=0; i<this.direzioni.length; i++)
-        	if (direzione.equals(this.direzioni[i])) {
-        		this.stanzeAdiacenti[i] = stanza;
-        		aggiornato = true;
-        	}
-    	if (!aggiornato)
-    		if (this.numeroStanzeAdiacenti < NUMERO_MASSIMO_DIREZIONI) {
-    			this.direzioni[numeroStanzeAdiacenti] = direzione;
-    			this.stanzeAdiacenti[numeroStanzeAdiacenti] = stanza;
-    		    this.numeroStanzeAdiacenti++;
-    		}
+    	if(this.nDirezioni<NUMERO_MASSIMO_DIREZIONI) {
+    		this.stanzeAdiacenti.put(direzione, stanza);
+    		this.nDirezioni++;
+    	}
     }
 
     /**
@@ -66,11 +57,7 @@ public class Stanza {
      * @param direzione
      */
 	public Stanza getStanzaAdiacente(String direzione) {
-        Stanza stanza = null;
-		for(int i=0; i<this.numeroStanzeAdiacenti; i++)
-        	if (this.direzioni[i].equals(direzione))
-        		stanza = this.stanzeAdiacenti[i];
-        return stanza;
+        return this.stanzeAdiacenti.get(direzione);
 	}
 
     /**
@@ -82,10 +69,15 @@ public class Stanza {
     }
     
     public int getnumeroStanzeAdiacenti() {
-    	return this.numeroStanzeAdiacenti;
+    	int n=0;
+    	Iterator <Stanza> i= this.stanzeAdiacenti.values().iterator();
+    	while(i.hasNext()) {
+    		n++;
+    	}
+    	return n;
     }
     
-    public Stanza[] getstanzeAdiacenti() {
+    public Map<String,Stanza> getstanzeAdiacenti() {
     	return this.stanzeAdiacenti;
     }
     
@@ -101,15 +93,22 @@ public class Stanza {
      * Restituisce la collezione di attrezzi presenti nella stanza.
      * @return la collezione di attrezzi nella stanza.
      */
-    public Attrezzo[] getAttrezzi() {
-        return this.attrezzi;
+    public List<Attrezzo> getAttrezziList() {
+    	return new ArrayList<>(this.attrezzi.values());
     }
     
+    public Map<String, Attrezzo> getAttrezzi() {
+        return this.attrezzi;
+    }
     /**
      * Restituisce il numero di attrezzi
      */
     public int getNumeroAttrezzi() {
-    	return this.numeroAttrezzi;
+    	int n=0;
+    	for(Attrezzo a: this.attrezzi.values()) {
+    		n++;
+    	}
+    	return n;
     }
     
     /**
@@ -118,45 +117,28 @@ public class Stanza {
      * @return true se riesce ad aggiungere l'attrezzo, false atrimenti.
      */
     public boolean addAttrezzo(Attrezzo attrezzo) {
-        if (this.numeroAttrezzi < NUMERO_MASSIMO_ATTREZZI && attrezzo!=null) {
-        	this.attrezzi[numeroAttrezzi] = attrezzo;
-        	this.numeroAttrezzi++;
-        	return true;
-        }
-        else {
-        	return false;
-        }
+    	if(attrezzo==null) return false;
+    	this.attrezzi.put(attrezzo.getNome(),attrezzo);
+        return true;
     }
     
+	public Attrezzo getAttrezzo(String nomeAttrezzo) {
+		return this.attrezzi.get(nomeAttrezzo);
+	}
     public boolean hasAttrezzo(String nomeA) {
-    	boolean trovato=false;
-    	
-    	if(nomeA!=null) {
-    		for(int i=0; i<this.numeroAttrezzi && !trovato; i++)
-    			if(this.attrezzi[i].getNome()==nomeA) trovato=true;
-    	}
-    	return trovato;
+    	return this.attrezzi.containsKey(nomeA);
     }
     
     public Attrezzo removeAttrezzo(String nomeAttrezzo) {
-		 Attrezzo a = null;
-
-		    for (int i = 0; i < this.numeroAttrezzi; i++) {
-		        if (this.attrezzi[i].getNome().equals(nomeAttrezzo)) {
-		            a = this.attrezzi[i];
-
-		            for (int j = i; j < this.numeroAttrezzi - 1; j++) {
-		                this.attrezzi[j] = this.attrezzi[j + 1];
-		            }
-
-		            this.attrezzi[this.numeroAttrezzi - 1] = null;
-		            this.numeroAttrezzi--;
-		            return a;
-		        }
-		    }
-
-		    return a;
+    	return this.attrezzi.remove(nomeAttrezzo);
 	}
+    
+    public void setPersonaggio(AbstractPersonaggio personaggio) { //questi due metodi servono per aggiungere un personaggio nella stanza
+    	this.personaggio = personaggio;
+    }
+    public AbstractPersonaggio getPersonaggio() {
+    	return this.personaggio;
+    }
     
    /**
 	* Restituisce una rappresentazione stringa di questa stanza,
@@ -167,23 +149,38 @@ public class Stanza {
     	StringBuilder risultato = new StringBuilder();
     	risultato.append(this.nome); 
     	risultato.append("\nUscite: ");
-    	for (String direzione : this.direzioni)
-    		if (direzione!=null)
-    			risultato.append(" " + direzione);
+    	
+    	for (String direzione : this.stanzeAdiacenti.keySet())
+    		risultato.append(" " + direzione);
+    	
     	risultato.append("\nAttrezzi nella stanza: ");
-    	for (Attrezzo attrezzo : this.attrezzi) {
-    	if (attrezzo!=null)
-    			risultato.append(attrezzo.toString()+" ");
+    	
+    	for (Attrezzo attrezzo : this.attrezzi.values())
+    		risultato.append(attrezzo.toString()+" ");
+    	
+    	if(this.getPersonaggio()!=null) {
+    		risultato.append("\nPersonaggio: "+this.getPersonaggio().getNome());
     	}
+    	
     	return risultato.toString();
     }
 
     
-	public String[] getDirezioni() {
-		String[] direzioni = new String[this.numeroStanzeAdiacenti];
-	    for(int i=0; i<this.numeroStanzeAdiacenti; i++)
-	    	direzioni[i] = this.direzioni[i];
-	    return direzioni;
+	public Set<String> getDirezioni() {
+	    return this.stanzeAdiacenti.keySet();
     }
+	@Override
+	public boolean equals(Object o) {
+		if (this == o) return true;
+		if (o == null || !(o instanceof Stanza)) return false;
+		Stanza that = (Stanza) o;
+		// Due stanze sono uguali se hanno lo stesso nome
+		return this.getNome().equals(that.getNome());
+	}
+
+	@Override
+	public int hashCode() {
+		return this.getNome().hashCode();
+	}
 
 }

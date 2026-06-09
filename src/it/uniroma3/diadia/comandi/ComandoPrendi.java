@@ -10,16 +10,15 @@ import it.uniroma3.diadia.attrezzi.Attrezzo;
  * @param attrezzo
  */
 
-public class ComandoPrendi implements Comando{
-	private String attrezzo;
-	private IO console;
-	
+public class ComandoPrendi extends AbstractComando{
+
 	@Override
 	public void esegui(Partita partita) {
+		String attrezzo= this.getParametro();
 		if(attrezzo==null)
-			this.console.mostraMessaggio("Cosa vuoi prendere ?");
+			this.getIo().mostraMessaggio("Cosa vuoi prendere ?");
 		else {
-			Attrezzo a=partita.getStanzaCorrente().removeAttrezzo(this.attrezzo);
+			Attrezzo a=partita.getStanzaCorrente().removeAttrezzo(attrezzo);
 			if(a!=null && (a.getPeso() + partita.getGiocatore().getBorsa().getPeso())<= partita.getGiocatore().getBorsa().getPesoMax()){ // confrontiamo il peso massimo e il peso totale prendendo anche questo oggetto
 				partita.getGiocatore().getBorsa().addAttrezzo(a);
 			} else {
@@ -27,25 +26,4 @@ public class ComandoPrendi implements Comando{
 			}
 		}
 	}
-
-	@Override
-	public void setParametro(String parametro) {
-		this.attrezzo=parametro;
-	}
-
-	@Override
-	public String getParametro() {
-		return this.attrezzo;
-	}
-
-	@Override
-	public String getNome() {
-		return "Comando Prendi";
-	}
-
-	@Override
-	public void setIo(IO io) {
-		this.console=io;	
-	}
-	
 }

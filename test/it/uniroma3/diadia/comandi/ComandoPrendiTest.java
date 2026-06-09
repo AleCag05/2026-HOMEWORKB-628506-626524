@@ -6,6 +6,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import it.uniroma3.diadia.Partita;
+import it.uniroma3.diadia.ambienti.Labirinto;
 import it.uniroma3.diadia.attrezzi.Attrezzo;
 
 class ComandoPrendiTest {
@@ -15,8 +16,9 @@ class ComandoPrendiTest {
 	
 	@BeforeEach
 	public void setUp() {
+		Labirinto.LabirintoBuilder l= Labirinto.newBuilder(); 
 		this.comando = new ComandoPrendi();
-		this.partita= new Partita();
+		this.partita= new Partita(l.addStanzaIniziale("Salotto").getLabirinto());
 		this.attrezzo= new Attrezzo("tasto",5);
 	}
 	
@@ -40,7 +42,7 @@ class ComandoPrendiTest {
     
     @Test
     public void testPrendiAttrezzoTroppoPesante() {
-        Attrezzo ancora = new Attrezzo("ancora", 15);
+        Attrezzo ancora = new Attrezzo("ancora", this.partita.getGiocatore().getBorsa().getPesoMax()+2);
         this.partita.getStanzaCorrente().addAttrezzo(ancora);
         this.comando.setParametro(ancora.getNome());
         
@@ -49,7 +51,7 @@ class ComandoPrendiTest {
         // L'attrezzo non deve entrare in borsa perché supera il limite di peso
         assertFalse(this.partita.getGiocatore().getBorsa().hasAttrezzo(ancora.getNome()));
         // L'attrezzo deve essere rimasto nella stanza
-        assertEquals(this.partita.getStanzaCorrente().removeAttrezzo(ancora.getNome()), ancora );
+        assertTrue(this.partita.getStanzaCorrente().hasAttrezzo(ancora.getNome()));
     }
 }
 
